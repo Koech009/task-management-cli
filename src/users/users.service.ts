@@ -41,6 +41,7 @@ export class UsersService {
       name: createUserDto.name,
       email: createUserDto.email,
       passwordHash,
+      
     });
 
     // Save the new user; TypeORM generates the UUID.

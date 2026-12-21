@@ -11,7 +11,6 @@ import {
 import { TaskPriority } from '../../common/enums/task-priority.enum.js';
 
 export class CreateTaskDto {
-  // The project in which the task will be created.
   @IsUUID()
   projectId: string;
 
