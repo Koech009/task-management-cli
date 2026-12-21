@@ -1,124 +1,237 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# TaskFlow API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A task management REST API built with **NestJS, TypeScript, TypeORM, and MySQL**.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+TaskFlow provides functionality for user authentication, project management, task management, file uploads, API keys, and more.
 
-## Description
+## Technology Stack
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- **Backend:** NestJS
+- **Language:** TypeScript
+- **Database:** MySQL 8.4
+- **ORM:** TypeORM
+- **Authentication:** JWT
+- **Runtime:** Node.js 22
+- **Containerization:** Docker and Docker Compose
 
-## Project setup
+## Project Requirements
 
-```bash
-$ npm install
-```
+To run TaskFlow using Docker, install:
 
-## Compile and run the project
+- Git
+- Docker Engine
+- Docker Compose
+
+You do not need to install Node.js or MySQL directly on your computer when using Docker.
+
+## Getting Started
+
+### 1. Clone the repository
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone YOUR_REPOSITORY_URL
+cd task-management-cli
 ```
 
-## Run tests
+### 2. Configure environment variables
+
+Create your environment file:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+cp .env.example .env
 ```
 
-## Deployment
+Open `.env` and configure the required database credentials, JWT secret, frontend URL, and SMTP settings.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+**Important:** Never commit your actual `.env` file or share real credentials.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### 3. Build and start the application
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+sudo docker compose up -d --build
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+This starts the TaskFlow API and MySQL database.
 
-## Observability
+### 4. Run database migrations
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-To add it to this project:
+For a fresh database, execute:
 
 ```bash
-$ npm install @nestjs/observe
+sudo docker compose exec app npm run migration:run
 ```
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/overview) - it takes a single import and an app key.
+This creates the database tables using TypeORM migrations.
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+Do not blindly run migrations against an existing database. Check its migration status first.
 
-## Resources
+### 5. Verify the application
 
-Check out a few resources that may come in handy when working with NestJS:
+Check the containers:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```bash
+sudo docker compose ps
+```
 
-## Support
+View application logs:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```bash
+sudo docker compose logs -f app
+```
 
-## Stay in touch
+Test the API:
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+```bash
+curl http://localhost:3000
+```
+
+Expected response:
+
+```text
+Taskflow API
+```
+
+## Application
+
+Local API URL:
+
+```text
+http://localhost:3000
+```
+
+## Database Management
+
+Each developer runs an independent MySQL database using Docker Compose.
+
+The project uses TypeORM migrations to maintain a consistent database structure across development environments.
+
+Database records are not automatically shared between developers.
+
+The MySQL database is persisted using a Docker named volume.
+
+## File Uploads
+
+Uploaded files are stored in the `uploads/` directory.
+
+Docker Compose mounts this directory into the application container so uploaded files persist outside the container.
+
+Do not commit uploaded files to Git.
+
+## Docker Commands
+
+Start the application:
+
+```bash
+sudo docker compose up -d
+```
+
+Stop containers:
+
+```bash
+sudo docker compose stop
+```
+
+Restart services:
+
+```bash
+sudo docker compose restart
+```
+
+View containers:
+
+```bash
+sudo docker compose ps
+```
+
+View application logs:
+
+```bash
+sudo docker compose logs -f app
+```
+
+Rebuild the application:
+
+```bash
+sudo docker compose up -d --build
+```
+
+Stop and remove containers:
+
+```bash
+sudo docker compose down
+```
+
+**Warning:** Avoid `docker compose down -v` unless you intentionally want to delete the database volume and its stored data.
+
+## Running Without Docker
+
+For developers who prefer running NestJS directly on their machine:
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start in development mode:
+
+```bash
+npm run start:dev
+```
+
+Make sure your `.env` points to a reachable MySQL database.
+
+## Testing
+
+Run unit tests:
+
+```bash
+npm run test
+```
+
+Run end-to-end tests:
+
+```bash
+npm run test:e2e
+```
+
+Generate test coverage:
+
+```bash
+npm run test:cov
+```
+
+## Development Workflow
+
+1. Pull the latest changes from Git.
+2. Create a feature branch.
+3. Implement your changes.
+4. Test your changes locally.
+5. Commit and push your changes.
+6. Create a pull request for review.
+
+## Environment Variables
+
+Refer to `.env.example` for the required environment variable names and example values.
+
+Each developer should maintain their own private `.env` file.
+
+## Important Development Rules
+
+- Never commit `.env` or real credentials.
+- Never commit `node_modules` or `dist`.
+- Commit database migration files.
+- Do not commit database backups containing private data.
+- Do not commit uploaded user files.
+- Test database migrations before merging changes.
+
+## Useful Resources
+
+- [NestJS Documentation](https://docs.nestjs.com)
+- [TypeORM Documentation](https://typeorm.io)
+- [Docker Documentation](https://docs.docker.com)
+- [Docker Compose Documentation](https://docs.docker.com/compose)
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project is currently under development.
