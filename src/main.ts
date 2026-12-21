@@ -3,13 +3,9 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import helmet from 'helmet';
-// import { ClassSerializationInterceptor } from './common/interceptors/class-serialization/class-serialization.interceptor.js';
-// import { LoggingInterceptor } from './common/interceptors/logging/logging.interceptor.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-
-  // app.useGlobalInterceptors(new ClassSerializationInterceptor());
 
   app.use(helmet());
 
@@ -29,7 +25,7 @@ async function bootstrap() {
     allowedHeaders: ['Content-Type', 'Authorization', 'x-api-key'],
   });
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
 }
 
 await bootstrap();
